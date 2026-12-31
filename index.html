@@ -66,7 +66,7 @@ a{color:var(--link)}
 .mute{color:var(--mute);font-size:15px}
 /* vaření */
 .brew{padding-top:env(safe-area-inset-top)}
-.ring{position:relative;width:min(272px,68vw);aspect-ratio:1;margin:4px auto 0}
+.ring{position:relative;width:min(272px,68vw);height:min(272px,68vw);margin:4px auto 0}
 .ring>svg{position:absolute;inset:0;width:100%;height:100%}
 .ring circle{fill:none;stroke-width:7}.ring .a{stroke:var(--soft)}.ring .b{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:289;transform:rotate(-90deg);transform-origin:50% 50%}
 .cup{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:var(--card)}
@@ -90,6 +90,7 @@ textarea{min-height:84px;resize:vertical}
 .st .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
 .st .mv{display:flex;gap:18px;margin:-4px 0 6px}.st .mv button{min-height:44px;color:var(--link);font-weight:600}.st .mv button:disabled{opacity:.35}
 dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
+dialog.old{display:none}dialog.old[open]{display:block;position:fixed;left:16px;right:16px;top:12vh;margin:auto;z-index:8;box-shadow:0 0 0 100vmax #0a0706d9}
 dialog::backdrop{background:#0a0706d9}
 dialog h2{margin:0 0 6px}dialog textarea{background:var(--bg)}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9}
@@ -98,9 +99,15 @@ dialog h2{margin:0 0 6px}dialog textarea{background:var(--bg)}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<main id="app"><p style="padding:80px 24px">Načítám recepty…</p></main>
+<noscript><p style="padding:0 24px">Zalito potřebuje zapnutý JavaScript.</p></noscript>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"><span></span></div>
+<script>
+/* když se appka na starém prohlížeči nespustí, řekne to místo prázdné obrazovky */
+window.addEventListener('error',function(e){var a=document.getElementById('app');if(window.zalitoOK||!a||!(e.message))return;
+a.innerHTML='<div style="padding:80px 24px"><h1>Zalito se nespustilo</h1><p>Zkus aktualizovat iOS nebo prohlížeč a otevřít odkaz přímo v Safari či Chromu.</p><p class="mute"></p></div>';a.querySelector('.mute').textContent=e.message});
+</script>
 <script src="recepty.js"></script>
 <script>
 {
@@ -124,8 +131,11 @@ other:'<path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${G[k]||G.custom}</svg>`;
 const GRIND=['Extra jemné','Jemné','Středně jemné','Střední','Středně hrubé','Hrubé','Extra hrubé'];
 const wet=t=>t==='pour'||t==='bypass';
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$('#app'),dlg=$('#dlg');
+/* iOS před 15.4 nemá <dialog> */
+if(!dlg.showModal){dlg.className='old';Object.defineProperty(dlg,'open',{get(){return dlg.hasAttribute('open')}});dlg.showModal=()=>dlg.setAttribute('open','');dlg.close=()=>dlg.removeAttribute('open')}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const cz=n=>String(Math.round(n*10)/10).replace('.',',');
 const g=n=>(n>=30?Math.round(n):cz(n))+' g';
@@ -142,11 +152,11 @@ const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 function clean(r){
   if(!r||typeof r!=='object'||!str(r.name,80)||!Array.isArray(r.steps)||!r.steps.length)return null;
   const o={id:/^[\w-]{1,40}$/.test(r.id)?r.id:newId(),name:str(r.name,80),author:str(r.author,80),
-    method:Object.hasOwn(METHODS,r.method)?r.method:r.method==='pourover'?'v60':'other',coffee:num(r.coffee,1000)||15,
+    method:has(METHODS,r.method)?r.method:r.method==='pourover'?'v60':'other',coffee:num(r.coffee,1000)||15,
     temp:r.temp==null||r.temp===''?null:num(r.temp,100),grind:GRIND.includes(r.grind)?r.grind:'Střední',note:str(r.note,500)};
   if(r.source&&/^https:\/\//.test(r.source.url))o.source={label:str(r.source.label,60)||'odkaz',url:str(r.source.url,300)};
   o.steps=r.steps.slice(0,60).filter(s=>s&&typeof s==='object').map(s=>{
-    const type=s.type==='bloom'?'pour':Object.hasOwn(TYPES,s.type)?s.type:'custom',q={type,dur:Math.round(num(s.dur,86400))};
+    const type=s.type==='bloom'?'pour':has(TYPES,s.type)?s.type:'custom',q={type,dur:Math.round(num(s.dur,86400))};
     if(wet(type))q.water=num(s.water,5000);
     if(str(s.label,60))q.label=str(s.label,60);
     const t=str(s.text,200)||str(s.speed,200);if(t)q.text=t;return q});
@@ -324,7 +334,7 @@ function backup(){
 function incoming(){if(!location.hash.startsWith('#r='))return;let l=[];try{l=parse(location.hash)}catch(e){}history.replaceState(null,'',location.pathname);if(l.length)offer(l);else toast('Odkaz na recept je poškozený')}
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#r=')){home();incoming()}});
 
-home();incoming();
+home();incoming();window.zalitoOK=true;
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

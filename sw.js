@@ -1,5 +1,5 @@
 /* Offline režim: nejdřív síť (ať se změny projeví hned), bez signálu uložená kopie. */
-const CACHE = 'zalito-3';
+const CACHE = 'zalito-4';
 const FILES = ['./', 'recepty.js', 'manifest.webmanifest', 'figtree-latin.woff2', 'figtree-latin-ext.woff2', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('zalito-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
