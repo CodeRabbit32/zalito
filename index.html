@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Zalito: recepty na kávu</title>
+<meta name="description" content="Recepty na AeroPress, French press, V60 a Chemex s časovačem. Bez reklam.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3fd1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zalito">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* Smaltovaný hrnek: bílá, kobaltová modř a hladina vody, která při vaření stoupá. */
+@font-face{font-family:Figtree;src:url(figtree-latin-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF}
+@font-face{font-family:Figtree;src:url(figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-2215}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1128);--ink:light-dark(#111a3d,#eef1ff);--mute:light-dark(#566083,#a3acd0);--line:light-dark(#d9deef,#29325a);--soft:light-dark(#eaf0ff,#182046);--blue:#1f3fd1;--link:light-dark(#1f3fd1,#9db2ff);--water:light-dark(#a9d8ff,#1d4fb8);--lime:#d8f36a;--red:light-dark(#b3261e,#ff9c94)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.band :focus-visible{outline-color:var(--lime)}
+.in{max-width:640px;margin:0 auto;padding:0 20px}
+.band{background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin:0 -10px}
+.bar button{min-height:44px;padding:0 10px;font-weight:600}
+h1{font-size:36px;line-height:1.05;margin:10px 0 4px;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:22px;margin:30px 0 8px;font-weight:700}
+.by{margin:0;opacity:.88}
+.tabs{display:flex;gap:4px;padding:18px 0 0;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:46px;padding:0 11px;border-radius:14px 14px 0 0;font-weight:600}
+.tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{font-size:20px;font-weight:700;line-height:1.2}
+.row span{color:var(--mute);font-size:15px}
+.row .t{font-size:20px;font-weight:600;color:var(--link)}
+.row span:nth-child(even){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hint{background:var(--soft);border-radius:16px;padding:14px 16px;margin:18px 0 0;font-size:15px}
+.hint p{margin:0 0 6px}.hint button{color:var(--link);font-weight:600;min-height:44px;margin-right:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.btn{min-height:52px;padding:0 20px;border-radius:14px;background:var(--soft);font-weight:700;flex:1 1 auto}
+.btn.pri{background:var(--blue);color:#fff}.btn.red{background:none;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:20px 0 24px;margin:0}
+.stats div{display:block}.stats dt{font-size:15px;opacity:.85}.stats dd{margin:0;font-size:24px;font-weight:700;line-height:1.2}
+.dose{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dose p{margin:0}.dose small{color:var(--mute);font-size:15px;display:block}
+.dose div{display:flex;gap:8px}.dose button{width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:24px;font-weight:600}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--mute);font-variant-numeric:tabular-nums}
+.tl b{font-weight:600}.tl i{font-style:normal;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl small{grid-column:2/4;color:var(--mute);font-size:15px}
+.tl .w b,.tl .w i{color:var(--link);font-weight:700}
+.tl .past{opacity:.45}
+.tl .now{background:var(--soft);margin:0 -12px;padding:11px 12px;border-radius:12px;border-color:transparent}
+.dock{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:2}
+a{color:var(--link)}
+.mute{color:var(--mute);font-size:15px}
+/* vaření */
+.brew{position:relative;overflow:hidden;background:var(--soft)}
+.brew .lvl{position:absolute;inset:0;background:var(--water);transform-origin:bottom;transform:scaleY(0)}
+.brew .in{position:relative;min-height:min(66vh,560px);min-height:min(66svh,560px);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:22px}
+.now-h{margin:auto 0 0;font-size:34px;font-weight:800;line-height:1.05}
+.now-d{margin:6px 0 0;font-size:19px;min-height:2.9em}
+.cd{font-size:clamp(96px,34vw,168px);font-weight:800;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:0 0 0 -.04em}
+.cnt{display:flex;justify-content:space-between;gap:12px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:14px}
+.ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;padding:16px 0 8px}
+.ctl button{min-height:64px;border-radius:16px;background:var(--soft);font-weight:700}
+.ctl .go{background:var(--blue);color:#fff;font-size:20px}
+.next{margin:4px 0 0;color:var(--mute)}
+/* editor */
+label{display:grid;gap:5px;font-size:15px;color:var(--mute);margin-bottom:14px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px}
+textarea{min-height:84px;resize:vertical}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.st{border:0;border-top:2px solid var(--line);margin:0;padding:14px 0 6px}
+.st .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.st .mv{display:flex;gap:18px;margin:-4px 0 6px}.st .mv button{min-height:44px;color:var(--link);font-weight:600}.st .mv button:disabled{opacity:.35}
+dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#060a1ecc}
+dialog h2{margin:0 0 6px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9}
+.toast span{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600}.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="recepty.js"></script>
+<script>
+{
+const METHODS={aeropress:'AeroPress',frenchpress:'French press',v60:'V60',chemex:'Chemex',other:'Ostatní'};
+const TYPES={pour:'Zalít',wait:'Čekat',stir:'Zamíchat',swirl:'Zakroužit',skim:'Sebrat pěnu',flip:'Otočit',press:'Stlačit píst',bypass:'Dolít vodu',custom:'Vlastní krok'};
+const GRIND=['Extra jemné','Jemné','Středně jemné','Střední','Středně hrubé','Hrubé','Extra hrubé'];
+const wet=t=>t==='pour'||t==='bypass';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cz=n=>String(Math.round(n*10)/10).replace('.',',');
+const g=n=>(n>=30?Math.round(n):cz(n))+' g';
+const mmss=s=>{s=Math.max(0,Math.floor(s+1e-6));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const sum=(r,f)=>r.steps.reduce((a,s)=>a+f(s),0);
+const water=r=>sum(r,s=>wet(s.type)?s.water:0),dur=r=>sum(r,s=>s.dur);
+const nameOf=s=>s.label||TYPES[s.type];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* data z cizího odkazu nebo zálohy vždy projdou touto kontrolou */
+const num=(v,max)=>{v=Number(v);return Number.isFinite(v)?Math.min(max,Math.max(0,v)):0};
+const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+function clean(r){
+  if(!r||typeof r!=='object'||!str(r.name,80)||!Array.isArray(r.steps)||!r.steps.length)return null;
+  const o={id:/^[\w-]{1,40}$/.test(r.id)?r.id:newId(),name:str(r.name,80),author:str(r.author,80),
+    method:Object.hasOwn(METHODS,r.method)?r.method:r.method==='pourover'?'v60':'other',coffee:num(r.coffee,1000)||15,
+    temp:r.temp==null||r.temp===''?null:num(r.temp,100),grind:GRIND.includes(r.grind)?r.grind:'Střední',note:str(r.note,500)};
+  if(r.source&&/^https:\/\//.test(r.source.url))o.source={label:str(r.source.label,60)||'odkaz',url:str(r.source.url,300)};
+  o.steps=r.steps.slice(0,60).filter(s=>s&&typeof s==='object').map(s=>{
+    const type=s.type==='bloom'?'pour':Object.hasOwn(TYPES,s.type)?s.type:'custom',q={type,dur:Math.round(num(s.dur,86400))};
+    if(wet(type))q.water=num(s.water,5000);
+    if(str(s.label,60))q.label=str(s.label,60);
+    const t=str(s.text,200)||str(s.speed,200);if(t)q.text=t;return q});
+  return o.steps.length?o:null;
+}
+const db={get(k,d){try{const v=localStorage.getItem('zalito.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('zalito.'+k,JSON.stringify(v));return true}catch(e){toast('Telefon nedovolil uložení');return false}}};
+/* own = přidané a upravené recepty, hidden = smazané vestavěné. Vestavěné se tak dají aktualizovat. */
+const base=(window.RECEPTY||[]).map(clean).filter(Boolean);
+let own=(db.get('own',[])||[]).map(clean).filter(Boolean),hidden=db.get('hidden',[])||[];
+const all=()=>[...own,...base.filter(b=>!hidden.includes(b.id)&&!own.some(o=>o.id===b.id))];
+const isBase=id=>base.some(b=>b.id===id);
+const keep=()=>db.set('own',own)&&db.set('hidden',hidden);
+let tab=db.get('tab','aeropress'),T=null,tick=0;
+
+let tt;function toast(m){const t=$('#toast');t.firstElementChild.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function dialog(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();$$('[data-x]',dlg).forEach(b=>b.onclick=()=>dlg.close())}
+function screen(html){app.innerHTML=html;scrollTo(0,0)}
+/* tlačítko a gesto Zpět: jeden záznam v historii na každou obrazovku pod seznamem */
+let depth=0;
+const back=()=>{if(depth>0)history.back();else home()};
+function push(){depth++;history.pushState({d:depth},'')}
+let onBack=null;
+addEventListener('popstate',()=>{depth=Math.max(0,depth-1);if(dlg.open)dlg.close();const f=onBack||home;f()});
+
+/* ---------- seznam ---------- */
+function home(){
+  halt();onBack=null;
+  const list=all(),tabs=Object.keys(METHODS).filter(m=>m!=='other'||list.some(r=>r.method==='other'));
+  if(!tabs.includes(tab))tab=tabs[0];
+  const rows=list.filter(r=>r.method===tab);
+  screen(`<header class="band"><div class="in"><div class="bar"><button id="more">Záloha a import</button><button id="new">Nový recept</button></div>
+  <h1>Co dnes zaleješ?</h1><div class="tabs" role="tablist">${tabs.map(m=>`<button role="tab" aria-selected="${m===tab}" data-t="${m}">${METHODS[m]}</button>`).join('')}</div></div></header>
+  <div class="in">${rows.map(r=>`<button class="row" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><span class="t">${mmss(dur(r))}</span><span>${esc(r.author||'Vlastní recept')}</span><span>${g(r.coffee)} / ${g(water(r))}</span></button>`).join('')||'<p class="mute">Tady zatím nic není. Přidej první recept nahoře.</p>'}
+  <div id="inst"></div><p class="mute" style="padding-bottom:env(safe-area-inset-bottom)">Vlastní recepty zůstávají jen v tomto telefonu.</p></div>`);
+  {const t=$('.tabs'),s=$('[aria-selected=true]',t);t.scrollLeft=s.offsetLeft+s.offsetWidth-t.offsetLeft-t.clientWidth}
+  $$('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;db.set('tab',tab);home()});
+  $$('[data-id]').forEach(b=>b.onclick=()=>{push();detail(b.dataset.id)});
+  $('#new').onclick=()=>{push();edit(null)};$('#more').onclick=backup;install();
+}
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install()});
+addEventListener('appinstalled',()=>{deferred=null;install()});
+function install(){
+  const el=$('#inst');if(!el)return;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),alone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+  if(alone||db.get('noinst',false)||!(ios||deferred)){el.innerHTML='';return}
+  el.innerHTML=`<div class="hint"><p><b>Přidej si Zalito na plochu</b></p><p>${ios?'V Safari klepni na Sdílet a vyber „Přidat na plochu“. Potom funguje i bez internetu.':'Bude se otevírat jako aplikace a funguje i bez internetu.'}</p>${deferred?'<button id="ia">Nainstalovat</button>':''}<button id="ix">Skrýt</button></div>`;
+  $('#ix').onclick=()=>{db.set('noinst',true);install()};
+  if(deferred)$('#ia').onclick=async()=>{const d=deferred;deferred=null;await d.prompt();install()};
+}
+
+/* ---------- detail ---------- */
+function timeline(r,k,cur){let t=0,w=0;return '<ol class="tl">'+r.steps.map((s,i)=>{const at=t;t+=s.dur;if(wet(s.type))w+=s.water;
+  const c=[wet(s.type)?'w':'',cur==null?'':i<cur?'past':i===cur?'now':''].join(' ');
+  return `<li class="${c}"><time>${mmss(at)}</time><b>${esc(nameOf(s))}${wet(s.type)?' '+g(s.water*k):''}</b><i>${s.type==='pour'?'na '+g(w*k):s.dur+' s'}</i>${s.text?`<small>${esc(s.text)}</small>`:''}</li>`}).join('')+'</ol>'}
+function detail(id,dose){
+  const r=all().find(x=>x.id===id);if(!r)return home();
+  halt();onBack=home;dose=dose||r.coffee;
+  const draw=()=>{const k=dose/r.coffee,y=scrollY;
+    app.innerHTML=`<header class="band"><div class="in"><div class="bar"><button id="bk">‹ Recepty</button><span><button id="sh">Sdílet</button><button id="ed">Upravit</button></span></div>
+    <h1>${esc(r.name)}</h1><p class="by">${esc(METHODS[r.method])}${r.author?', '+esc(r.author):''}</p>
+    <dl class="stats"><div><dt>Voda</dt><dd>${g(water(r)*k)}</dd></div><div><dt>Teplota</dt><dd>${r.temp==null?'neuvedena':cz(r.temp)+' °C'}</dd></div><div><dt>Mletí</dt><dd>${esc(r.grind)}</dd></div><div><dt>Čas</dt><dd>${mmss(dur(r))}</dd></div></dl></div></header>
+    <div class="in"><div class="dose"><p><b>${g(dose)} kávy</b><small>poměr 1:${cz(water(r)/r.coffee)}${k!==1?`, původně ${g(r.coffee)}`:''}</small></p><div><button id="dm" aria-label="Ubrat gram kávy">−</button><button id="dp" aria-label="Přidat gram kávy">+</button></div></div>
+    ${r.note?`<p>${esc(r.note)}</p>`:''}<h2>Postup</h2>${timeline(r,k)}
+    ${r.source?`<p class="mute">Zdroj hodnot: <a href="${esc(r.source.url)}" target="_blank" rel="noopener noreferrer">${esc(r.source.label)}</a></p>`:''}
+    <div class="dock"><button class="btn pri" id="go">Začít vařit</button></div></div>`;
+    $('#bk').onclick=back;$('#sh').onclick=()=>share(r);$('#ed').onclick=()=>{push();edit(r.id)};
+    $('#dm').onclick=()=>{dose=Math.max(1,dose-1);draw()};$('#dp').onclick=()=>{dose=Math.min(1000,dose+1);draw()};
+    $('#go').onclick=()=>{push();brew(r,dose)};scrollTo(0,y)};
+  draw();scrollTo(0,0);
+}
+
+/* ---------- vaření ---------- */
+let ctx,lock=null;
+function sound(f,n){try{if(!ctx)return;for(let i=0;i<n;i++){const o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime+i*.2;o.frequency.value=f;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.4,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(v).connect(ctx.destination);o.start(t);o.stop(t+.16)}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(n>1?[120,80,120]:60)}catch(e){}}
+function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='transient';ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume()}catch(e){}}
+async function awake(on){try{if(on){if(!lock&&navigator.wakeLock){const l=await navigator.wakeLock.request('screen');if(!T||!T.run){l.release();return}lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
+function halt(){clearInterval(tick);if(T)T.run=false;T=null;awake(false)}
+/* čas se počítá z hodin, takže sedí i po zamknutí telefonu */
+const now=()=>T.run?T.acc+Date.now()-T.t0:T.acc;
+function brew(r,dose){
+  halt();onBack=()=>detail(r.id,dose);
+  const k=dose/r.coffee,total=water(r);let a=0,w=0;
+  const S=r.steps.map(s=>{const o={s,at:a*1000,len:s.dur*1000,w0:w};a+=s.dur;if(wet(s.type))w+=s.water;return o}),end=a*1000;
+  T={run:false,acc:0,t0:0};let shown=-1,warned=-1;
+  screen(`<section class="brew"><div class="lvl" id="lv"></div><div class="in"><div class="bar"><button id="bk">‹ ${esc(r.name)}</button><button id="rs">Od začátku</button></div>
+  <p class="now-h" id="nh"></p><p class="now-d" id="nd"></p><div class="cd" id="cd" role="timer"></div><div class="cnt"><span id="wg"></span><span id="el"></span></div></div></section>
+  <div class="in"><div class="ctl"><button id="pv">Zpět</button><button class="go" id="pl">Spustit</button><button id="nx">Další</button></div><p class="next" id="nt"></p><div id="tl"></div><div style="height:calc(24px + env(safe-area-inset-bottom))"></div></div>`);
+  const at=t=>{let i=0;while(i<S.length-1&&t>=S[i].at+S[i].len)i++;return i};
+  const paint=()=>{const t=now();if(t>=end)return done();
+    const i=at(t),q=S[i],s=q.s,left=q.at+q.len-t,p=q.len?Math.min(1,(t-q.at)/q.len):1;
+    const wn=q.w0+(wet(s.type)?s.water*p:0);
+    $('#cd').textContent=left>=60000?mmss(Math.ceil(left/1000)):Math.ceil(left/1000);
+    $('#lv').style.transform=`scaleY(${total?wn/total*.92:0})`;
+    $('#wg').textContent=`${Math.round(wn*k)} z ${g(total*k)}`;$('#el').textContent=`${mmss(t/1000)} / ${mmss(end/1000)}`;
+    if(i!==shown){if(shown>=0&&T.run&&i>shown)sound(990,2);shown=i;
+      $('#nh').textContent=nameOf(s)+(wet(s.type)?' '+g(s.water*k):'');
+      $('#nd').textContent=[s.type==='pour'?`Celkem na ${g((q.w0+s.water)*k)}.`:'',s.text||''].join(' ').trim();
+      const n=S[i+1];$('#nt').textContent=n?`Potom: ${nameOf(n.s)}${wet(n.s.type)?' '+g(n.s.water*k):''}`:'Poslední krok';
+      $('#tl').innerHTML=timeline(r,k,i)}
+    if(T.run&&left<=3000&&q.len>6000&&warned!==i){warned=i;sound(600,1)}};
+  const jump=t=>{T.acc=t;T.t0=Date.now();warned=-1;shown=-1;paint()};
+  const label=()=>$('#pl').textContent=T.run?'Pauza':T.acc?'Pokračovat':'Spustit';
+  const done=()=>{halt();sound(780,3);
+    screen(`<header class="band"><div class="in" style="padding-bottom:28px"><div class="bar"><button id="bk">‹ ${esc(r.name)}</button></div><h1>Hotovo. Dobrou kávu!</h1><p class="by">${g(dose)} kávy, ${g(total*k)} vody, ${mmss(end/1000)}</p></div></header><div class="in"><div class="acts"><button class="btn" id="ag">Uvařit znovu</button><button class="btn pri" id="hm">Zpět na recept</button></div></div>`);
+    $('#ag').onclick=()=>brew(r,dose);$('#hm').onclick=$('#bk').onclick=back};
+  $('#bk').onclick=back;
+  $('#pl').onclick=()=>{unlock();if(T.run){T.acc=now();T.run=false;clearInterval(tick);awake(false)}else{T.t0=Date.now();T.run=true;tick=setInterval(paint,100);awake(true)}label()};
+  $('#nx').onclick=()=>{const i=at(now());if(i>=S.length-1)done();else{jump(S[i+1].at);label()}};
+  $('#pv').onclick=()=>{const t=now(),i=at(t);jump(S[t-S[i].at>2000||!i?i:i-1].at);label()};
+  $('#rs').onclick=()=>{T.run=false;clearInterval(tick);awake(false);jump(0);label()};
+  T.paint=paint;paint();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T&&T.run){awake(true);unlock();T.paint()}});
+
+/* ---------- editor ---------- */
+function edit(id){
+  const src=id&&all().find(x=>x.id===id);halt();onBack=()=>src&&all().some(x=>x.id===id)?detail(id):home();
+  const d=src?clone(src):{id:newId(),name:'',author:'',method:tab,coffee:15,temp:93,grind:'Střední',note:'',steps:[{type:'pour',dur:10,water:45},{type:'wait',dur:30},{type:'pour',dur:30,water:205},{type:'wait',dur:60}]};
+  const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
+  const f=v=>Number(String(v).replace(',','.'));
+  const read=()=>{for(const k of['name','author','method','grind','note'])d[k]=$('#f-'+k).value;d.coffee=f($('#f-coffee').value)||0;const t=$('#f-temp').value.trim();d.temp=t===''?null:f(t);
+    $$('.st').forEach((e,i)=>{const s=d.steps[i],v=k=>$(`[data-k=${k}]`,e)?.value;s.type=v('type');s.dur=(f(v('m'))||0)*60+(f(v('s'))||0);if(v('water')!=null)s.water=f(v('water'))||0;if(wet(s.type)&&s.water==null)s.water=50;s.label=v('label');s.text=v('text')});tot()};
+  const tot=()=>{const c=d.coffee;$('#tot').textContent=`Voda ${g(water(d)||0)}${c?`, poměr 1:${cz(water(d)/c)}`:''}, čas ${mmss(dur(d))}`};
+  const steps=()=>{$('#steps').innerHTML=d.steps.map((s,i)=>`<fieldset class="st"><label>${i+1}. krok<select data-k="type">${opt(TYPES,s.type)}</select></label>
+    <div class="g3"><label>Minuty<input data-k="m" inputmode="numeric" value="${Math.floor(s.dur/60)}"></label><label>Sekundy<input data-k="s" inputmode="numeric" value="${s.dur%60}"></label>${wet(s.type)?`<label>Voda (g)<input data-k="water" inputmode="decimal" value="${esc(cz(s.water||0))}"></label>`:''}</div>
+    <label>Vlastní název (nepovinné)<input data-k="label" maxlength="60" value="${esc(s.label)}"></label><label>Poznámka (nepovinné)<input data-k="text" maxlength="200" value="${esc(s.text)}"></label>
+    <div class="mv"><button type="button" data-a="-1"${i?'':' disabled'}>Nahoru</button><button type="button" data-a="1"${i<d.steps.length-1?'':' disabled'}>Dolů</button><button type="button" data-a="0">Odebrat</button></div></fieldset>`).join('');
+    $$('.st').forEach((e,i)=>{$('select',e).onchange=()=>{read();steps()};$$('[data-a]',e).forEach(b=>b.onclick=()=>{read();const a=+b.dataset.a;if(a)[d.steps[i],d.steps[i+a]]=[d.steps[i+a],d.steps[i]];else d.steps.splice(i,1);steps()})});tot()};
+  screen(`<header class="band"><div class="in" style="padding-bottom:20px"><div class="bar"><button id="bk">‹ Zrušit</button></div><h1>${src?'Upravit recept':'Nový recept'}</h1></div></header>
+  <form class="in" id="fm" style="padding-top:20px"><label>Název<input id="f-name" maxlength="80" value="${esc(d.name)}"></label><label>Autor (nepovinné)<input id="f-author" maxlength="80" value="${esc(d.author)}"></label>
+  <div class="g2"><label>Metoda<select id="f-method">${opt(METHODS,d.method)}</select></label><label>Mletí<select id="f-grind">${opt(Object.fromEntries(GRIND.map(x=>[x,x])),d.grind)}</select></label>
+  <label>Káva (g)<input id="f-coffee" inputmode="decimal" value="${cz(d.coffee)}"></label><label>Teplota (°C)<input id="f-temp" inputmode="decimal" value="${d.temp==null?'':cz(d.temp)}"></label></div>
+  <label>Poznámka<textarea id="f-note" maxlength="500">${esc(d.note)}</textarea></label><h2>Kroky</h2><div id="steps"></div>
+  <div class="acts"><button type="button" class="btn" id="add">Přidat krok</button></div>
+  ${src?`<div class="acts"><button type="button" class="btn red" id="del">${isBase(id)&&own.some(o=>o.id===id)?'Vrátit původní verzi':'Smazat recept'}</button></div>`:''}
+  <div class="dock" style="flex-wrap:wrap"><span class="mute" id="tot" style="flex:1 0 100%"></span><button class="btn pri">Uložit</button></div></form>`);
+  steps();$('#fm').oninput=read;$('#bk').onclick=back;
+  $('#add').onclick=()=>{read();d.steps.push({type:'wait',dur:30});steps()};
+  if(src)$('#del').onclick=()=>{const rev=isBase(id)&&own.some(o=>o.id===id);
+    dialog(`<h2>${rev?'Vrátit původní verzi?':'Smazat recept?'}</h2><p>${rev?'Tvoje úpravy tohoto receptu zmizí.':esc(src.name)+(isBase(id)?' zmizí ze seznamu. Vrátíš ho v Záloze a importu.':' zmizí natrvalo.')}</p><div class="acts"><button class="btn" data-x>Nechat</button><button class="btn pri" id="ok">${rev?'Vrátit':'Smazat'}</button></div>`);
+    $('#ok').onclick=()=>{dlg.close();own=own.filter(o=>o.id!==id);if(!rev&&isBase(id))hidden.push(id);keep();if(rev)back();else{onBack=home;back()}}};
+  $('#fm').onsubmit=e=>{e.preventDefault();read();
+    if(!d.name.trim()){toast('Doplň název');return $('#f-name').focus()}
+    if(!(d.coffee>0)){toast('Doplň množství kávy');return $('#f-coffee').focus()}
+    if(!d.steps.length||!dur(d))return toast('Přidej krok s délkou');
+    const c=clean(d),i=own.findIndex(o=>o.id===c.id);if(i<0)own.unshift(c);else own[i]=c;if(!keep())return;tab=c.method;db.set('tab',tab);toast('Uloženo');back()};
+}
+
+/* ---------- sdílení, záloha ---------- */
+const pack=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unpack=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const linkOf=r=>location.origin+location.pathname+'#r='+pack(r);
+async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){dialog(`<h2>Zkopíruj text</h2><textarea readonly>${esc(t)}</textarea><div class="acts"><button class="btn" data-x>Zavřít</button></div>`);$('textarea',dlg).select()}}
+async function share(r){const url=linkOf(r);if(navigator.share){try{await navigator.share({title:r.name,url})}catch(e){if(e.name!=='AbortError')copy(url,'Odkaz zkopírován')}}else copy(url,'Odkaz zkopírován')}
+function parse(t){t=t.trim();const m=t.match(/#r=([\w-]+)/);const v=m?unpack(m[1]):JSON.parse(t);return(Array.isArray(v)?v:[v]).map(clean).filter(Boolean)}
+const same=(a,b)=>JSON.stringify({...a,id:0})===JSON.stringify({...b,id:0});
+function add(list){let n=0,last=null;for(const r of list){const dup=all().find(x=>same(x,r));if(dup){last=dup;continue}
+    if(all().some(x=>x.id===r.id)||isBase(r.id))r.id=newId();own.unshift(r);last=r;n++}
+  if(n&&!keep())return null;return{n,last}}
+function offer(list){const r=list[0];
+  dialog(`<h2>Přidat recept?</h2><p><b>${esc(r.name)}</b><br>${esc(r.author)}</p><p class="mute">${esc(METHODS[r.method])}, ${g(r.coffee)} kávy, ${g(water(r))} vody, ${mmss(dur(r))}</p><div class="acts"><button class="btn" data-x>Teď ne</button><button class="btn pri" id="ok">Přidat</button></div>`);
+  $('#ok').onclick=()=>{dlg.close();const a=add([r]);if(a){tab=a.last.method;home();toast(a.n?'Recept přidán':'Tenhle už máš');push();detail(a.last.id)}}}
+function backup(){
+  dialog(`<h2>Záloha a import</h2><p class="mute">Import přidá recepty k těm, které už máš. Nic nepřepíše.</p><label>Odkaz na recept nebo text zálohy<textarea id="im"></textarea></label><div class="acts"><button class="btn pri" id="ii">Importovat</button></div>
+  <div class="acts">${own.length?`<button class="btn" id="ex">Zkopírovat moje recepty (${own.length})</button>`:''}${hidden.length?`<button class="btn" id="un">Vrátit smazané (${hidden.length})</button>`:''}<button class="btn" data-x>Zavřít</button></div>`);
+  $('#ii').onclick=()=>{let l=[];try{l=parse($('#im').value)}catch(e){}if(!l.length)return toast('V textu není žádný recept');const a=add(l);if(!a)return;dlg.close();tab=a.last.method;home();toast(a.n?`Přidáno receptů: ${a.n}`:'Tyhle recepty už máš')};
+  if($('#ex'))$('#ex').onclick=()=>copy(JSON.stringify(own),'Záloha zkopírována');
+  if($('#un'))$('#un').onclick=()=>{hidden=[];keep();dlg.close();home()};
+}
+function incoming(){if(!location.hash.startsWith('#r='))return;let l=[];try{l=parse(location.hash)}catch(e){}history.replaceState(null,'',location.pathname);if(l.length)offer(l);else toast('Odkaz na recept je poškozený')}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#r=')){home();incoming()}});
+
+home();incoming();
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
