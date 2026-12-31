@@ -5,7 +5,7 @@
 <title>Zalito: recepty na kávu</title>
 <meta name="description" content="Recepty na AeroPress, French press, V60 a Chemex s časovačem. Bez reklam.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f3fd1">
+<meta name="theme-color" content="#161210">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zalito">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,75 +13,85 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-/* Smaltovaný hrnek: bílá, kobaltová modř a hladina vody, která při vaření stoupá. */
+/* Tmavá kavárna: espresso, karamel a voda, která při vaření plní kruh odpočtu. */
 @font-face{font-family:Figtree;src:url(figtree-latin-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1EFF}
 @font-face{font-family:Figtree;src:url(figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-2215}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1128);--ink:light-dark(#111a3d,#eef1ff);--mute:light-dark(#566083,#a3acd0);--line:light-dark(#d9deef,#29325a);--soft:light-dark(#eaf0ff,#182046);--blue:#1f3fd1;--link:light-dark(#1f3fd1,#9db2ff);--water:light-dark(#a9d8ff,#1d4fb8);--lime:#d8f36a;--red:light-dark(#b3261e,#ff9c94)}
+:root{color-scheme:dark;--bg:#161210;--card:#231d1a;--soft:#322a25;--line:#3d342e;--ink:#f6efe8;--mute:#b5a89d;--acc:#e6ad62;--on:#21160a;--link:#edbd7c;--water:#6cc0cc;--red:#ff9d8f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
-.band :focus-visible{outline-color:var(--lime)}
 .in{max-width:640px;margin:0 auto;padding:0 20px}
-.band{background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.band{background:var(--bg);padding-top:env(safe-area-inset-top)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin:0 -10px}
 .bar button{min-height:44px;padding:0 10px;font-weight:600}
 h1{font-size:36px;line-height:1.05;margin:10px 0 4px;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
 h2{font-size:22px;margin:30px 0 8px;font-weight:700}
 .by{margin:0;opacity:.88}
-.tabs{display:flex;gap:4px;padding:18px 0 0;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;min-height:46px;padding:0 11px;border-radius:14px 14px 0 0;font-weight:600}
-.tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
-.row b{font-size:20px;font-weight:700;line-height:1.2}
+.tabs{display:flex;gap:8px;padding:16px 20px 16px;margin:0 -20px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;font-weight:600;background:var(--card);color:var(--mute)}
+.tabs [aria-selected=true]{background:var(--acc);color:var(--on)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;background:var(--card);border-radius:18px}
+.row svg{grid-row:span 2;width:48px;height:48px;padding:9px;border-radius:14px;background:var(--soft);color:var(--acc)}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row b{font-size:18px;font-weight:700;line-height:1.2}
 .row span{color:var(--mute);font-size:15px}
-.row .t{font-size:20px;font-weight:600;color:var(--link)}
-.row span:nth-child(even){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hint{background:var(--soft);border-radius:16px;padding:14px 16px;margin:18px 0 0;font-size:15px}
+.row .t{font-size:18px;font-weight:600;color:var(--link)}
+.row .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hint{background:var(--card);border-radius:16px;padding:14px 16px;margin:18px 0 0;font-size:15px}
 .hint p{margin:0 0 6px}.hint button{color:var(--link);font-weight:600;min-height:44px;margin-right:18px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
 .btn{min-height:52px;padding:0 20px;border-radius:14px;background:var(--soft);font-weight:700;flex:1 1 auto}
-.btn.pri{background:var(--blue);color:#fff}.btn.red{background:none;color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:20px 0 24px;margin:0}
-.stats div{display:block}.stats dt{font-size:15px;opacity:.85}.stats dd{margin:0;font-size:24px;font-weight:700;line-height:1.2}
-.dose{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.btn.pri{background:var(--acc);color:var(--on)}.btn.red{background:none;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:18px 0 10px;margin:0}
+.stats div{background:var(--card);border-radius:18px;padding:12px 16px}.stats dt{font-size:15px;color:var(--mute)}.stats div:first-child dd{color:var(--water)}.stats dd{margin:0;font-size:21px;font-weight:700;line-height:1.2}
+.dose{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:18px;background:var(--card)}
 .dose p{margin:0}.dose small{color:var(--mute);font-size:15px;display:block}
 .dose div{display:flex;gap:8px}.dose button{width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:24px;font-weight:600}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;padding:11px 0;border-bottom:1px solid var(--line)}
-.tl time{color:var(--mute);font-variant-numeric:tabular-nums}
-.tl b{font-weight:600}.tl i{font-style:normal;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tl small{grid-column:2/4;color:var(--mute);font-size:15px}
-.tl .w b,.tl .w i{color:var(--link);font-weight:700}
+.tl{list-style:none;margin:0;padding:2px 16px;background:var(--card);border-radius:18px}
+.tl li:last-child{border:0}
+.tl svg{grid-row:span 2;width:38px;height:38px;padding:7px;border-radius:50%;background:var(--soft);color:var(--acc)}
+.tl li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--mute);font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.tl b{font-weight:600}.tl i{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .n b{grid-row:span 2}
+.tl small{grid-column:2;color:var(--mute);font-size:15px}
+.tl .w i{color:var(--water);font-weight:700}.tl .w svg{color:var(--water)}
 .tl .past{opacity:.45}
-.tl .now{background:var(--soft);margin:0 -12px;padding:11px 12px;border-radius:12px;border-color:transparent}
+.tl .now svg{background:var(--card)}
+.tl .now{background:var(--soft);margin:0 -10px;padding:11px 10px;border-radius:14px;border-color:transparent}
 .dock{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:2}
 a{color:var(--link)}
 .mute{color:var(--mute);font-size:15px}
 /* vaření */
-.brew{position:relative;overflow:hidden;background:var(--soft)}
-.brew .lvl{position:absolute;inset:0;background:var(--water);transform-origin:bottom;transform:scaleY(0)}
-.brew .in{position:relative;min-height:min(66vh,560px);min-height:min(66svh,560px);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:22px}
-.now-h{margin:auto 0 0;font-size:34px;font-weight:800;line-height:1.05}
-.now-d{margin:6px 0 0;font-size:19px;min-height:2.9em}
-.cd{font-size:clamp(96px,34vw,168px);font-weight:800;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:0 0 0 -.04em}
-.cnt{display:flex;justify-content:space-between;gap:12px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:14px}
+.brew{padding-top:env(safe-area-inset-top)}
+.ring{position:relative;width:min(272px,68vw);aspect-ratio:1;margin:4px auto 0}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.ring circle{fill:none;stroke-width:7}.ring .a{stroke:var(--soft)}.ring .b{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:289;transform:rotate(-90deg);transform-origin:50% 50%}
+.cup{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:var(--card)}
+.lvl{position:absolute;inset:0;background:#2b6d78;transform-origin:bottom;transform:scaleY(0)}
+.cd{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(64px,21vw,88px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cnt{display:flex;justify-content:space-between;gap:12px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;margin:14px 0}
+#wg{color:var(--water)}
+.nowc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-items:center;background:var(--card);border-radius:20px;padding:16px}
+.nowc svg{width:56px;height:56px;padding:12px;border-radius:50%;background:var(--soft);color:var(--acc)}
+.now-h{margin:0;font-size:26px;font-weight:700;line-height:1.1}.now-d{margin:3px 0 0;min-height:1.45em}
 .ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;padding:16px 0 8px}
 .ctl button{min-height:64px;border-radius:16px;background:var(--soft);font-weight:700}
-.ctl .go{background:var(--blue);color:#fff;font-size:20px}
-.next{margin:4px 0 0;color:var(--mute)}
+.ctl .go{background:var(--acc);color:var(--on);font-size:20px}
+.next{margin:4px 0 12px;color:var(--mute)}
 /* editor */
 label{display:grid;gap:5px;font-size:15px;color:var(--mute);margin-bottom:14px}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
 textarea{min-height:84px;resize:vertical}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .st{border:0;border-top:2px solid var(--line);margin:0;padding:14px 0 6px}
 .st .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
 .st .mv{display:flex;gap:18px;margin:-4px 0 6px}.st .mv button{min-height:44px;color:var(--link);font-weight:600}.st .mv button:disabled{opacity:.35}
-dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#060a1ecc}
-dialog h2{margin:0 0 6px}
+dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0a0706d9}
+dialog h2{margin:0 0 6px}dialog textarea{background:var(--bg)}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9}
 .toast span{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600}.toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -96,6 +106,22 @@ dialog h2{margin:0 0 6px}
 {
 const METHODS={aeropress:'AeroPress',frenchpress:'French press',v60:'V60',chemex:'Chemex',other:'Ostatní'};
 const TYPES={pour:'Zalít',wait:'Čekat',stir:'Zamíchat',swirl:'Zakroužit',skim:'Sebrat pěnu',flip:'Otočit',press:'Stlačit píst',bypass:'Dolít vodu',custom:'Vlastní krok'};
+/* vlastní ikony, mřížka 24 */
+const G={pour:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+bypass:'<path d="M9 4c3 4 5 7 5 9.500a5 5 0 0 1-10 0C4 11 6 8 9 4z"/><path d="M19 4v6M16 7h6"/>',
+wait:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+stir:'<path d="M12 12a2 2 0 1 1 2 2 4.500 4.500 0 1 1 3-7.500M17 6.500A8 8 0 1 0 20 13"/>',
+swirl:'<path d="M4 9c3-4 13-4 16 0M20 15c-3 4-13 4-16 0M20 4.500V9h-4.500M4 19.500V15h4.500"/>',
+skim:'<path d="M3 17c3-2.500 6 2.500 9 0s6 2.500 9 0M12 12V4M8.500 7.500 12 4l3.500 3.500"/>',
+flip:'<path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/>',
+press:'<path d="M12 3v11M7.500 9.500 12 14l4.500-4.500M4 20h16"/>',
+custom:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/>',
+aeropress:'<path d="M7 9h10v8H7zM5 20h14M9.500 9V4h5v5M8 4h8"/>',
+frenchpress:'<path d="M5 8h11v13H5zM16 11h4v6h-4M10.500 3v10M5 13h11"/>',
+v60:'<path d="M3 5h18l-6 10H9zM7 18h10M12 18v3"/>',
+chemex:'<path d="M6 3l4.500 8L5 21h14l-5.500-10L18 3M9 11h6"/>',
+other:'<path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 4v1M12 4v1"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${G[k]||G.custom}</svg>`;
 const GRIND=['Extra jemné','Jemné','Středně jemné','Střední','Středně hrubé','Hrubé','Extra hrubé'];
 const wet=t=>t==='pour'||t==='bypass';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -154,7 +180,7 @@ function home(){
   const rows=list.filter(r=>r.method===tab);
   screen(`<header class="band"><div class="in"><div class="bar"><button id="more">Záloha a import</button><button id="new">Nový recept</button></div>
   <h1>Co dnes zaleješ?</h1><div class="tabs" role="tablist">${tabs.map(m=>`<button role="tab" aria-selected="${m===tab}" data-t="${m}">${METHODS[m]}</button>`).join('')}</div></div></header>
-  <div class="in">${rows.map(r=>`<button class="row" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><span class="t">${mmss(dur(r))}</span><span>${esc(r.author||'Vlastní recept')}</span><span>${g(r.coffee)} / ${g(water(r))}</span></button>`).join('')||'<p class="mute">Tady zatím nic není. Přidej první recept nahoře.</p>'}
+  <div class="in">${rows.map(r=>`<button class="row" data-id="${esc(r.id)}">${ic(r.method)}<b>${esc(r.name)}</b><span class="t r">${mmss(dur(r))}</span><span>${esc(r.author||'Vlastní recept')}</span><span class="r">${g(r.coffee)} / ${g(water(r))}</span></button>`).join('')||'<p class="mute">Tady zatím nic není. Přidej první recept nahoře.</p>'}
   <div id="inst"></div><p class="mute" style="padding-bottom:env(safe-area-inset-bottom)">Vlastní recepty zůstávají jen v tomto telefonu.</p></div>`);
   {const t=$('.tabs'),s=$('[aria-selected=true]',t);t.scrollLeft=s.offsetLeft+s.offsetWidth-t.offsetLeft-t.clientWidth}
   $$('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;db.set('tab',tab);home()});
@@ -175,8 +201,8 @@ function install(){
 
 /* ---------- detail ---------- */
 function timeline(r,k,cur){let t=0,w=0;return '<ol class="tl">'+r.steps.map((s,i)=>{const at=t;t+=s.dur;if(wet(s.type))w+=s.water;
-  const c=[wet(s.type)?'w':'',cur==null?'':i<cur?'past':i===cur?'now':''].join(' ');
-  return `<li class="${c}"><time>${mmss(at)}</time><b>${esc(nameOf(s))}${wet(s.type)?' '+g(s.water*k):''}</b><i>${s.type==='pour'?'na '+g(w*k):s.dur+' s'}</i>${s.text?`<small>${esc(s.text)}</small>`:''}</li>`}).join('')+'</ol>'}
+  const c=[wet(s.type)?'w':'',s.text?'':'n',cur==null?'':i<cur?'past':i===cur?'now':''].join(' ');
+  return `<li class="${c}">${ic(s.type)}<b>${esc(nameOf(s))}${wet(s.type)?' '+g(s.water*k):''}</b><i>${s.type==='pour'?'na '+g(w*k):s.dur+' s'}</i>${s.text?`<small>${esc(s.text)}</small>`:''}<time>${mmss(at)}</time></li>`}).join('')+'</ol>'}
 function detail(id,dose){
   const r=all().find(x=>x.id===id);if(!r)return home();
   halt();onBack=home;dose=dose||r.coffee;
@@ -208,17 +234,19 @@ function brew(r,dose){
   const k=dose/r.coffee,total=water(r);let a=0,w=0;
   const S=r.steps.map(s=>{const o={s,at:a*1000,len:s.dur*1000,w0:w};a+=s.dur;if(wet(s.type))w+=s.water;return o}),end=a*1000;
   T={run:false,acc:0,t0:0};let shown=-1,warned=-1;
-  screen(`<section class="brew"><div class="lvl" id="lv"></div><div class="in"><div class="bar"><button id="bk">‹ ${esc(r.name)}</button><button id="rs">Od začátku</button></div>
-  <p class="now-h" id="nh"></p><p class="now-d" id="nd"></p><div class="cd" id="cd" role="timer"></div><div class="cnt"><span id="wg"></span><span id="el"></span></div></div></section>
+  screen(`<section class="brew"><div class="in"><div class="bar"><button id="bk">‹ ${esc(r.name)}</button><button id="rs">Od začátku</button></div>
+  <div class="ring"><div class="cup"><div class="lvl" id="lv"></div></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="a" cx="50" cy="50" r="46"/><circle class="b" id="rg" cx="50" cy="50" r="46"/></svg><div class="cd" id="cd" role="timer"></div></div>
+  <div class="cnt"><span id="wg"></span><span id="el"></span></div><div class="nowc"><span id="ni" style="display:grid"></span><div><p class="now-h" id="nh"></p><p class="now-d" id="nd"></p></div></div></div></section>
   <div class="in"><div class="ctl"><button id="pv">Zpět</button><button class="go" id="pl">Spustit</button><button id="nx">Další</button></div><p class="next" id="nt"></p><div id="tl"></div><div style="height:calc(24px + env(safe-area-inset-bottom))"></div></div>`);
   const at=t=>{let i=0;while(i<S.length-1&&t>=S[i].at+S[i].len)i++;return i};
   const paint=()=>{const t=now();if(t>=end)return done();
     const i=at(t),q=S[i],s=q.s,left=q.at+q.len-t,p=q.len?Math.min(1,(t-q.at)/q.len):1;
     const wn=q.w0+(wet(s.type)?s.water*p:0);
     $('#cd').textContent=left>=60000?mmss(Math.ceil(left/1000)):Math.ceil(left/1000);
-    $('#lv').style.transform=`scaleY(${total?wn/total*.92:0})`;
+    $('#lv').style.transform=`scaleY(${total?wn/total*.9:0})`;
+    $('#rg').style.strokeDashoffset=289*p;
     $('#wg').textContent=`${Math.round(wn*k)} z ${g(total*k)}`;$('#el').textContent=`${mmss(t/1000)} / ${mmss(end/1000)}`;
-    if(i!==shown){if(shown>=0&&T.run&&i>shown)sound(990,2);shown=i;
+    if(i!==shown){if(shown>=0&&T.run&&i>shown)sound(990,2);shown=i;$('#ni').innerHTML=ic(s.type);
       $('#nh').textContent=nameOf(s)+(wet(s.type)?' '+g(s.water*k):'');
       $('#nd').textContent=[s.type==='pour'?`Celkem na ${g((q.w0+s.water)*k)}.`:'',s.text||''].join(' ').trim();
       const n=S[i+1];$('#nt').textContent=n?`Potom: ${nameOf(n.s)}${wet(n.s.type)?' '+g(n.s.water*k):''}`:'Poslední krok';
