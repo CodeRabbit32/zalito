@@ -110,7 +110,9 @@ a.innerHTML='<div style="padding:80px 24px"><h1>Zalito se nespustilo</h1><p>Zkus
 </script>
 <script src="recepty.js"></script>
 <script>
-{
+/* Musí být funkce, ne jen blok { }: Safari do 17.3 v bloku nevidí jeho konstanty (WebKit 163209). */
+(function(){
+'use strict';
 const METHODS={aeropress:'AeroPress',frenchpress:'French press',v60:'V60',chemex:'Chemex',other:'Ostatní'};
 const TYPES={pour:'Zalít',wait:'Čekat',stir:'Zamíchat',swirl:'Zakroužit',skim:'Sebrat pěnu',flip:'Otočit',press:'Stlačit píst',bypass:'Dolít vodu',custom:'Vlastní krok'};
 /* vlastní ikony, mřížka 24 */
@@ -336,7 +338,7 @@ addEventListener('hashchange',()=>{if(location.hash.startsWith('#r=')){home();in
 
 home();incoming();window.zalitoOK=true;
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+})();
 </script>
 </body>
 </html>
